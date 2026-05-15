@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>موقع شحن حسابك</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>موقع شحن حسابك</h1>
+      <p>اشتري جواهر فري فاير بسهولة بالليرة السورية أو الدولار.</p>
+      <div class="tagline">أفضل الأسعار، سرعة التوصيل، دعم فني دائم.</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cards-section">
+      <article class="card">
+        <h2>باقة صغيرة</h2>
+        <p class="price">110 جوهرة</p>
+        <ul>
+          <li>سعر بالدولار: <strong>$1.20</strong></li>
+          <li>سعر بالليرة السورية: <strong>30,000 ل.س</strong></li>
+          <li>توصيل فوري بعد الدفع</li>
+        </ul>
+        <button onclick="selectPack('باقة صغيرة', 110, 1.2, 30000)">اطلب الآن</button>
+      </article>
+
+      <article class="card featured">
+        <h2>باقة متوسطة</h2>
+        <p class="price">220 جوهرة</p>
+        <ul>
+          <li>سعر بالدولار: <strong>$2.40</strong></li>
+          <li>سعر بالليرة السورية: <strong>60,000 ل.س</strong></li>
+          <li>أفضل قيمة للمال</li>
+        </ul>
+        <button onclick="selectPack('باقة متوسطة', 220, 2.4, 60000)">اطلب الآن</button>
+      </article>
+
+      <article class="card">
+        <h2>باقة كبيرة</h2>
+        <p class="price">330 جوهرة</p>
+        <ul>
+          <li>سعر بالدولار: <strong>$4.50</strong></li>
+          <li>سعر بالليرة السورية: <strong>110,000 ل.س</strong></li>
+          <li>عرض حصري لمشتركينا</li>
+        </ul>
+        <button onclick="selectPack('باقة كبيرة', 330, 4.5, 110000)">اطلب الآن</button>
+      </article>
+    </section>
+
+    <section class="order-section">
+      <div class="order-card">
+        <h2>اطلب جواهرك الآن</h2>
+        <p class="section-highlight">اختر العملة وطريقة الدفع، ثم اضغط إرسال طلب ليصل الطلب مباشرة على واتساب.</p>
+        <form id="orderForm" onsubmit="handleSubmit(event)">
+          <label for="name">الاسم</label>
+          <input type="text" id="name" name="name" placeholder="أدخل اسمك" required />
+
+          <label for="phone">رقم الهاتف</label>
+          <input type="tel" id="phone" name="phone" placeholder="مثال: 099XXXXXXXX" required />
+
+          <label for="playerId">آيدي اللاعب</label>
+          <input type="text" id="playerId" name="playerId" placeholder="أدخل آيدي حسابك" required />
+
+          <label for="currency">اختر العملة</label>
+          <select id="currency" name="currency" onchange="updatePriceLabel()">
+            <option value="usd">دولار</option>
+            <option value="syp">ليرة سورية</option>
+          </select>
+
+          <label>طريقة الدفع</label>
+          <div class="payment-options">
+            <label><input type="radio" name="paymentMethod" value="شام كاش" checked /> شام كاش</label>
+            <label><input type="radio" name="paymentMethod" value="تحويل بنكي" /> تحويل بنكي</label>
+            <label><input type="radio" name="paymentMethod" value="فورتك" /> فورتك</label>
+          </div>
+
+          <label for="pack">الباقة المختارة</label>
+          <input type="text" id="pack" name="pack" readonly placeholder="اختر باقة من الأعلى" required />
+
+          <label for="amount">السعر</label>
+          <input type="text" id="amount" name="amount" readonly placeholder="السعر سيظهر هنا" required />
+
+          <button type="submit">أرسل طلب</button>
+        </form>
+        <p class="note">سيتم فتح واتساب ليتم إرسال الطلب مباشرة إلى رقم البائع.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>حقوق © 2026 متجر جواهر فري فاير. الأسعار قابلة للتغيير حسب السوق.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
